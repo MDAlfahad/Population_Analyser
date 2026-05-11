@@ -1,0 +1,10 @@
+Flask
+pandas
+numpy
+matplotlib
+plotly
+scikit-learn
+requests
+watchdog
+
+ run app :- python -m flask --app app run --debug

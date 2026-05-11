@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Population Intelligence Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Population AI</h2>
+
+    <ul>
+
+        <li>
+            <a href="#overview">Overview</a>
+        </li>
+
+        <li>
+            <a href="#comparison">Country Comparison</a>
+        </li>
+
+        <li>
+            <a href="#birthdeath">Birth & Death</a>
+        </li>
+
+        <li>
+            <a href="#impact">Human Impact</a>
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <!-- OVERVIEW -->
+
+    <section id="overview">
+
+        <h1>Global Population Intelligence Dashboard</h1>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Countries Compared</h3>
+                <p>4</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Forecast Available</h3>
+                <p>2028</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Live Data Source</h3>
+                <p>World Bank</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMPARISON -->
+
+    <section id="comparison">
+
+        <div class="chart-card">
+
+            <h2>Population Comparison</h2>
+
+            <canvas id="populationChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- BIRTH DEATH -->
+
+    <section id="birthdeath">
+
+        <div class="chart-card">
+
+            <h2>Birth vs Death Rate</h2>
+
+            <canvas id="birthDeathChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- IMPACT -->
+
+    <section id="impact">
+
+        <div class="chart-card">
+
+            <h2>Human Dignity Impact</h2>
+
+            <canvas id="dignityChart"></canvas>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+const populationData =
+JSON.parse('{{ population_data | tojson | safe }}');
+
+const birthYears =
+JSON.parse('{{ birth_years | tojson | safe }}');
+
+const birthRate =
+JSON.parse('{{ birth_rate | tojson | safe }}');
+
+const deathRate =
+JSON.parse('{{ death_rate | tojson | safe }}');
+
+const dignityLabels =
+JSON.parse('{{ dignity_labels | tojson | safe }}');
+
+const dignityValues =
+JSON.parse('{{ dignity_values | tojson | safe }}');
+
+
+// POPULATION CHART
+
+const populationDatasets = [];
+
+for (const country in populationData) {
+
+    populationDatasets.push({
+
+        label: country,
+
+        data: populationData[country].population,
+
+        borderWidth: 3,
+
+        tension: 0.4
+    });
+}
+
+new Chart(
+
+    document.getElementById('populationChart'),
+
+    {
+        type: 'line',
+
+        data: {
+
+            labels: populationData["India"].years,
+
+            datasets: populationDatasets
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+                    labels: {
+                        color: "white"
+                    }
+                }
+            },
+
+            scales: {
+
+                x: {
+                    ticks: {
+                        color: "white"
+                    }
+                },
+
+                y: {
+                    ticks: {
+                        color: "white"
+                    }
+                }
+            }
+        }
+    }
+);
+
+
+// BIRTH DEATH CHART
+
+new Chart(
+
+    document.getElementById('birthDeathChart'),
+
+    {
+        type: 'bar',
+
+        data: {
+
+            labels: birthYears,
+
+            datasets: [
+
+                {
+                    label: 'Birth Rate',
+
+                    data: birthRate,
+
+                    borderWidth: 2
+                },
+
+                {
+                    label: 'Death Rate',
+
+                    data: deathRate,
+
+                    borderWidth: 2
+                }
+            ]
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+                    labels: {
+                        color: "white"
+                    }
+                }
+            },
+
+            scales: {
+
+                x: {
+                    ticks: {
+                        color: "white"
+                    }
+                },
+
+                y: {
+                    ticks: {
+                        color: "white"
+                    }
+                }
+            }
+        }
+    }
+);
+
+
+// DIGNITY IMPACT CHART
+
+new Chart(
+
+    document.getElementById('dignityChart'),
+
+    {
+        type: 'radar',
+
+        data: {
+
+            labels: dignityLabels,
+
+            datasets: [{
+
+                label: 'Population Pressure',
+
+                data: dignityValues,
+
+                borderWidth: 3
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+                    labels: {
+                        color: "white"
+                    }
+                }
+            },
+
+            scales: {
+
+                r: {
+                    ticks: {
+                        color: "white"
+                    },
+
+                    pointLabels: {
+                        color: "white"
+                    }
+                }
+            }
+        }
+    }
+);
+
+</script>
+
+</body>
+</html>
